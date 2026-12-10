@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Nunito:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   ASOREDC · Sistema de diseño "Hoja y Sol"
+   Colores tomados del portafolio institucional 2024: verde hoja y naranja.
+   ========================================================================== */
+:root {
+  /* Verdes */
+  --v9: #0d3b22;      /* bosque profundo: fondos oscuros y títulos */
+  --v8: #145a32;
+  --v7: #1b7a3d;      /* verde principal de marca */
+  --lima: #8cc63f;    /* verde lima del portafolio */
+  --v2: #cfe8a9;
+  --v1: #e3f2cf;
+  --v0: #f3f9ea;
+  /* Naranjas */
+  --o5: #f58220;      /* naranja de marca */
+  --o6: #e8650f;
+  --o7: #c2560b;      /* naranja para texto sobre claro */
+  --o3: #ffb066;
+  --o2: #ffd6a8;
+  --o1: #ffe9d1;
+  --o0: #fff4e8;
+  --amb: #f8b848;     /* ámbar de apoyo */
+  /* Neutros cálidos */
+  --papel: #fffaf1;
+  --linea: #f1e4cc;
+  --ink: #11321f;
+  --ink-2: #4a5a4c;
+  --ink-3: #6b7a6c;
+
+  --font-display: 'Bricolage Grotesque', 'Nunito', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius: 1rem;
+
+  /* Variables HSL usadas por la configuración de Tailwind / shadcn */
+  --background: 41 100% 97%;
+  --foreground: 148 49% 14%;
+  --primary: 143 64% 29%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 90 55% 87%;
+  --secondary-foreground: 148 49% 14%;
+  --muted: 40 60% 93%;
+  --muted-foreground: 130 8% 38%;
+  --accent: 27 91% 54%;
+  --accent-foreground: 148 49% 14%;
+  --border: 40 60% 87%;
+  --input: 40 60% 87%;
+  --ring: 143 64% 29%;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  color: var(--ink);
+  background: var(--papel);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, textarea { font: inherit; }
+a { text-decoration: none; }
+button { cursor: pointer; }
+::selection { background: var(--o2); color: var(--v9); }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-family: var(--font-display); }
+h2 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); letter-spacing: -.025em; line-height: 1.05; font-weight: 800; }
+
+/* Contenedor común de las secciones */
+.page-rail { width: min(100% - 48px, 1240px); margin-inline: auto; }
+.section { padding: clamp(72px, 9vw, 120px) 0; }
+
+/* Etiqueta de sección (chip naranja) */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--o1);
+  color: var(--o7);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--o5); }
+
+/* Foco visible accesible en toda la web */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--o5);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
